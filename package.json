@@ -1,7 +1,10 @@
 {
-  "name": "autumn-mcp-server",
+  "name": "@iflow-mcp/autumn-mcp-server",
   "module": "index.ts",
   "type": "module",
+  "bin": {
+    "autumn-mcp-server": "./build/index.js"
+  },
   "devDependencies": {
     "@types/bun": "latest"
   },
@@ -10,10 +13,11 @@
   },
   "dependencies": {
     "@better-fetch/fetch": "^1.1.15",
-    "@modelcontextprotocol/sdk": "^1.7.0",
+    "@modelcontextprotocol/sdk": "^1.24.2",
     "dotenv": "^16.4.7"
   },
   "scripts": {
-    "dev:inspect": "nodemon -w ts --exec \"bunx @modelcontextprotocol/inspector bun \"index.ts -w ts\"\""
+    "dev:inspect": "nodemon -w ts --exec \"bunx @modelcontextprotocol/inspector bun \"index.ts -w ts\"",
+    "build": "bun build index.ts --outdir build --target node --format esm"
   }
 }
